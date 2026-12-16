@@ -296,7 +296,7 @@ examples/        small runnable programs used by the learning guide
 notebooks/       walkthrough.ipynb: attention step by step
 tests/           pytest suite
 results/         loss curve, samples, ablation table, attention heatmaps
-docs/            LEARNING_GUIDE (.md and .pdf) · STUDY_GUIDE.md
+docs/            LEARNING_GUIDE (.md and .pdf)
 ```
 
 ## Learning guide
@@ -307,9 +307,6 @@ from an empty folder, starting from "I know Python but not NumPy": arrays, PyTor
 neural networks and backpropagation from scratch, then the GPT piece by piece, with
 worked numerical examples, exercises and solutions. Its code snippets are pulled from
 the real source files by `scripts/build_guide.py`, so they cannot go stale.
-
-[`docs/STUDY_GUIDE.md`](docs/STUDY_GUIDE.md) is the short version: the key ideas, the
-results, and likely interview questions.
 
 ## What I Learned
 
