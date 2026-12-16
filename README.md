@@ -40,7 +40,7 @@ three different plays.)
 
 Large language models are easy to use and hard to see inside. I wanted to understand how they work internally, particularly how tokenization, attention, and neural network training come together to produce text.
 
-I started this project as a hands-on exploration of GPT-style language models. The initial implementation was developed with the assistance of an AI coding tool, with a focus on making the architecture readable, testable, and understandable.
+I started this project as a hands-on exploration of GPT-style language models. The implementation was written by an AI coding tool (Claude Code) under my direction, with a focus on making the architecture readable, testable, and understandable.
 
 The project includes:
 
@@ -112,7 +112,7 @@ builds attention on a five-letter example with every tensor printed.
 Requires Python 3.10+.
 
 ```bash
-git clone https://github.com/<your-username>/mini-gpt-from-scratch.git
+git clone https://github.com/ZakkamYashraj/mini-gpt-from-scratch.git
 cd mini-gpt-from-scratch
 python -m venv .venv
 .venv\Scripts\activate                 # Windows   (macOS/Linux: source .venv/bin/activate)
@@ -218,19 +218,16 @@ a character tokenizer and BPE.
 
 <p align="center"><img src="results/ablations.png" width="620" alt="Ablation results"></p>
 
-How I read this (two runs of the *same* baseline differ by about 0.02 bits/char, so that
+Reading the results (two runs of the *same* baseline differ by about 0.02 bits/char, so that
 is the noise level):
 
 - **Positional embeddings matter.** Removing them costs 10%, ten times the noise. The
-  model does not collapse entirely, probably because the causal mask leaks some position
-  information (the first token sees one token, the second sees two, and so on). I did
-  not test that explanation.
+  model does not collapse entirely, probably because the causal mask leaks some position information (the first token sees one token, the second sees two, and so on). That explanation was not tested.
 - **Multiple heads help a little.** One wide head is 1.3% worse than four narrow ones.
   Small, but consistent across seeds.
 - **Weight tying made no measurable difference here.** The untied model's two runs
   overlap with the baseline's. With a 65-character vocabulary, tying saves only 16,640
-  parameters; its benefits are expected with large vocabularies. I kept it because it is
-  standard and free, not because my data showed it helps.
+  parameters; its benefits are expected with large vocabularies. It is kept because it is standard and free, not because these runs showed it helps.
 - **BPE was slightly worse on this dataset.** Per token its loss is twice as high, but
   per character only 2.5%. The BPE model overfits much more (1 MB of text gives few
   examples of each of 512 token types), so its advantages do not pay off at this scale.
@@ -316,9 +313,7 @@ results, and likely interview questions.
 
 ## What I Learned
 
-This section will be updated as I work through the implementation, study the underlying concepts, and independently reproduce the model.
-
-I'll document the concepts I understand, the challenges I encounter, and the experiments I conduct along the way.
+I am currently studying this implementation. I will add what I have learned here, in my own words.
 
 ## Limitations and future work
 
@@ -357,24 +352,11 @@ I'll document the concepts I understand, the challenges I encounter, and the exp
 - The Tiny Shakespeare dataset comes from Karpathy's
   [char-rnn](https://github.com/karpathy/char-rnn).
 
-
 ## Development Background
 
-This project began as an exploration of how GPT-style language models work under the hood.
+This project was built with Claude Code (Claude Fable 5.2). I set the goals and requirements; the AI wrote the code, tests, experiment scripts and documentation.
 
-The initial implementation was developed with AI assistance. I defined the project requirements, architecture goals, experiments, and learning objectives, and used AI tools to assist with implementation, debugging, and verification.
-
-Rather than treating the finished implementation as a black box, I'm using this project as a foundation to study the mathematics, understand the architecture, and independently reproduce its components.
-
-My next goal is to build a second implementation independently, writing and understanding the core components myself.
-
-## Independent Reimplementation
-
-An independent reimplementation will be maintained separately:
-
-**Repository:** `mini-gpt-from-scratch-rebuilt`
-
-The goal is to demonstrate the knowledge gained from studying this project through an implementation written independently.
+I am now studying it to understand each component. My next goal is to rebuild it myself.
 
 ## License
 
